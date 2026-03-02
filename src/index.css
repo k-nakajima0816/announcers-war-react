@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0c0b0a;
+  --color-bg-alt: #141311;
+  --color-warm: #c4a872;
+  --color-warm-dim: #8a7650;
+  --color-sepia: #d4c5a9;
+  --color-body: #ffffff;
+  --color-heading: #e0d6c6;
+  --color-muted: #706858;
+  --color-faint: #3d362e;
+  --font-serif: 'Shippori Mincho', serif;
+  --font-sans: 'Noto Sans JP', sans-serif;
+}
+
+html { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background-color: #0c0b0a;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  color: white;
+}
+
+/* Film grain */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom cursor */
+.custom-cursor {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(196,168,114,0.6);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  transition: width 0.2s, height 0.2s, border-color 0.2s;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+.custom-cursor.hovering {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(196,168,114,1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #0c0b0a; }
+::-webkit-scrollbar-thumb { background: #c4a87230; border-radius: 2px; }
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
